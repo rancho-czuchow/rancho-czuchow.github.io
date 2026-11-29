@@ -45,6 +45,23 @@ function toggleTheme() {
 }
 mainToolbarThemeButton.addEventListener("click", toggleTheme);
 
+let backgroundImagesCache = [];
+async function loadImages(imageList, imagePathPrefix) {
+    const promises = imageList.map((imagePath) => {
+        const imageLoader = new Image();
+        backgroundImagesCache.push(imageLoader);
+        return new Promise((resolve) => {
+            imageLoader.onload = () => resolve(imagePathPrefix + imagePath);
+            imageLoader.onerror = () => resolve(null);
+            imageLoader.src = imagePathPrefix + imagePath;
+        });
+    });
+
+    const results = await Promise.all(promises);
+
+    return results.filter((imagePath) => imagePath !== null);
+}
+
 let mainBackground = document.querySelector(".main-background");
 
 if (mainBackground) {
@@ -61,27 +78,10 @@ if (mainBackground) {
         if (!IMAGE_CHANGE_COOLDOWN) {
             return;
         }
-        const IMAGE_PATH_PREFIX = "/images/gallery/";
-        let backgroundImagesCache = [];
-        async function loadImages(imageList) {
-            const promises = imageList.map((imagePath) => {
-                const imageLoader = new Image();
-                backgroundImagesCache.push(imageLoader);
-                return new Promise((resolve) => {
-                    imageLoader.onload = () =>
-                        resolve(IMAGE_PATH_PREFIX + imagePath);
-                    imageLoader.onerror = () => resolve(null);
-                    imageLoader.src = IMAGE_PATH_PREFIX + imagePath;
-                });
-            });
+        const IMAGE_PATH_PREFIX = "/images/main-background-images/";
 
-            const results = await Promise.all(promises);
-
-            return results.filter((imagePath) => imagePath !== null);
-        }
-
-        let pcImages = await loadImages(IMAGES.pc);
-        let mobileImages = await loadImages(IMAGES.mobile);
+        let pcImages = await loadImages(IMAGES.pc, IMAGE_PATH_PREFIX);
+        let mobileImages = await loadImages(IMAGES.mobile, IMAGE_PATH_PREFIX);
 
         let background = {
             pc: null,
@@ -172,15 +172,14 @@ function imageViewing() {
         viewingBox.classList.add("viewing");
     }
     viewingBox.addEventListener("click", (event) => {
-        if (event.target == event.currentTarget)
-        stopViewing();
+        if (event.target == event.currentTarget) stopViewing();
     });
-    viewingBox.querySelectorAll("button.hide").forEach(button => {
+    viewingBox.querySelectorAll("button.hide").forEach((button) => {
         button.addEventListener("click", (event) => {
             if (event.target == event.currentTarget) {
                 stopViewing();
             }
-        })
+        });
     });
     document.querySelectorAll("img.viewable").forEach((image) => {
         image.addEventListener("click", () => {
