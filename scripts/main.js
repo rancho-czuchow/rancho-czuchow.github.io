@@ -153,6 +153,7 @@ document.querySelectorAll(".topic.collapsible").forEach((topic) => {
         toggleDocumentTopic(topic);
     });
 });
+let createViewableImage;
 function imageViewing() {
     let viewingBox = document.createElement("div");
     viewingBox.classList.add("image-viewing");
@@ -186,5 +187,14 @@ function imageViewing() {
             view(image);
         });
     });
+    createViewableImage = function() {
+        let image = new Image();
+        image.classList.add("viewable");
+        image.addEventListener("click", () => {
+            view(image);
+        });
+        return image;
+    }
 }
+
 imageViewing();

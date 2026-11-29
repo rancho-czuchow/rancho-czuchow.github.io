@@ -17,11 +17,10 @@ if (galleryImagesContainer) {
         let galleryImages = await loadImages(IMAGES, IMAGE_PATH_PREFIX);
         galleryImages.reverse();
         
-        for (imagePath of galleryImages) {
-            let image = new Image();
-            image.src = imagePath;
-            image.classList.add("viewable");
+        for (let imagePath of galleryImages) {
+            let image = createViewableImage();
             image.setAttribute("loading", "lazy");
+            image.src = imagePath;
             galleryImagesContainer.appendChild(image);
         }
     }
