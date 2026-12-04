@@ -302,7 +302,7 @@ body {
     flex-direction: column;
     height: 100%;
     width: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(0, 0, 0, 0.8);
     cursor: pointer;
     z-index: 1;
 }
@@ -317,16 +317,23 @@ body {
     object-fit: contain;
     cursor: default;
 }
-.image-viewing button.hide {
-    background-color: var(--main-color-3);
-    color: var(--text-color-3);
-    border-radius: 50%;
-    border: 3px solid var(--text-color-3);
-    width: 1.5em;
+.image-viewing button.hide, .image-viewing button.image-nav {
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--main-color-3);
+    -webkit-text-stroke: 3px var(--text-color-3);
+    border: 0;
     aspect-ratio: 1/1;
-    font-size: 4em;
-    margin-top: 0.5em;
+    font-size: 8em;
     cursor: pointer;
+}
+.image-viewing button.image-nav {
+    position: absolute;
+}
+.image-viewing button.image-nav.left {
+    left: 0%;
+}
+.image-viewing button.image-nav.right {
+    right: 0%;
 }
 img.viewable {
     cursor: pointer;

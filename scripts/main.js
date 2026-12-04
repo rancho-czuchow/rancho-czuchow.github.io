@@ -153,24 +153,56 @@ document.querySelectorAll(".topic.collapsible").forEach((topic) => {
         toggleDocumentTopic(topic);
     });
 });
+
 let createViewableImage;
 function imageViewing() {
     let viewingBox = document.createElement("div");
     viewingBox.classList.add("image-viewing");
     document.body.appendChild(viewingBox);
+
     let imageView = document.createElement("img");
     viewingBox.appendChild(imageView);
+
     let hideButton = document.createElement("button");
     hideButton.classList.add("hide");
-    hideButton.innerText = "×";
+    hideButton.innerText = '⨉';
     viewingBox.appendChild(hideButton);
+
+    let leftImageNav = document.createElement("button");
+    leftImageNav.classList.add("image-nav", "left");
+    leftImageNav.innerText = '<';
+    viewingBox.appendChild(leftImageNav);
+
+    let rightImageNav = document.createElement("button");
+    rightImageNav.classList.add("image-nav", "right");
+    rightImageNav.innerText = '>';
+    viewingBox.appendChild(rightImageNav);
+
+let currentImage;
+
     function stopViewing() {
+        currentImage = null;
         viewingBox.classList.remove("viewing");
         imageView.src = "";
     }
     function view(image) {
+        currentImage = image;
         imageView.src = image.src;
         viewingBox.classList.add("viewing");
+    }
+    function changeImage(button) {
+        let viewableImages = [...document.querySelectorAll("img.viewable")];
+        let currentIndex = viewableImages.indexOf(currentImage);
+        let nextIndex = currentIndex + 1 - 2 * (button.classList.contains("left") && 1 || 0);
+        if (viewableImages.length - 1 < nextIndex)
+            {
+                nextIndex = 0;
+            }
+        else if (0 > nextIndex)
+            {
+                nextIndex = viewableImages.length - 1;
+            }
+        view(viewableImages[nextIndex]);
     }
     viewingBox.addEventListener("click", (event) => {
         if (event.target == event.currentTarget) stopViewing();
@@ -186,6 +218,11 @@ function imageViewing() {
         image.addEventListener("click", () => {
             view(image);
         });
+    });
+    [leftImageNav, rightImageNav].forEach(button => {
+        button.addEventListener("click", (event) => {
+            changeImage(button);
+        })
     });
     createViewableImage = function() {
         let image = new Image();
