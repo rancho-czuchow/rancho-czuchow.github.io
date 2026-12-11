@@ -158,27 +158,35 @@ let createViewableImage;
 function imageViewing() {
     let viewingBox = document.createElement("div");
     viewingBox.classList.add("image-viewing");
-    document.body.appendChild(viewingBox);
 
     let imageView = document.createElement("img");
-    viewingBox.appendChild(imageView);
+
+    let bottomActions = document.createElement("div");
+    bottomActions.classList.add("bottom-actions");
 
     let hideButton = document.createElement("button");
     hideButton.classList.add("hide");
-    hideButton.innerText = '⨉';
-    viewingBox.appendChild(hideButton);
+    hideButton.innerText = "⨉";
 
     let leftImageNav = document.createElement("button");
     leftImageNav.classList.add("image-nav", "left");
-    leftImageNav.innerText = '<';
-    viewingBox.appendChild(leftImageNav);
+    leftImageNav.innerText = "<";
 
     let rightImageNav = document.createElement("button");
     rightImageNav.classList.add("image-nav", "right");
-    rightImageNav.innerText = '>';
-    viewingBox.appendChild(rightImageNav);
+    rightImageNav.innerText = ">";
 
-let currentImage;
+    bottomActions.appendChild(leftImageNav);
+    bottomActions.appendChild(hideButton);
+    bottomActions.appendChild(rightImageNav);
+
+    viewingBox.appendChild(imageView);
+    viewingBox.appendChild(bottomActions);
+
+    document.body.appendChild(viewingBox);
+    
+
+    let currentImage;
 
     function stopViewing() {
         currentImage = null;
@@ -193,15 +201,15 @@ let currentImage;
     function changeImage(button) {
         let viewableImages = [...document.querySelectorAll("img.viewable")];
         let currentIndex = viewableImages.indexOf(currentImage);
-        let nextIndex = currentIndex + 1 - 2 * (button.classList.contains("left") && 1 || 0);
-        if (viewableImages.length - 1 < nextIndex)
-            {
-                nextIndex = 0;
-            }
-        else if (0 > nextIndex)
-            {
-                nextIndex = viewableImages.length - 1;
-            }
+        let nextIndex =
+            currentIndex +
+            1 -
+            2 * ((button.classList.contains("left") && 1) || 0);
+        if (viewableImages.length - 1 < nextIndex) {
+            nextIndex = 0;
+        } else if (0 > nextIndex) {
+            nextIndex = viewableImages.length - 1;
+        }
         view(viewableImages[nextIndex]);
     }
     viewingBox.addEventListener("click", (event) => {
@@ -219,19 +227,19 @@ let currentImage;
             view(image);
         });
     });
-    [leftImageNav, rightImageNav].forEach(button => {
+    [leftImageNav, rightImageNav].forEach((button) => {
         button.addEventListener("click", (event) => {
             changeImage(button);
-        })
+        });
     });
-    createViewableImage = function() {
+    createViewableImage = function () {
         let image = new Image();
         image.classList.add("viewable");
         image.addEventListener("click", () => {
             view(image);
         });
         return image;
-    }
+    };
 }
 
 imageViewing();
