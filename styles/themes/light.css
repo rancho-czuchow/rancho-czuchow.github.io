@@ -17,4 +17,8 @@
     --gallery-icon: url("/images/icons/light-gallery.svg");
     --contact-icon: url("/images/icons/light-contact.svg");
     --selected-theme-icon: url("/images/icons/light-theme.svg");
+    --close-icon: url("/images/icons/light-close.svg");
+    --right-arrow-icon: url("/images/icons/light-right-arrow.svg");
+    --left-arrow-icon: url("/images/icons/light-left-arrow.svg");
+    --down-arrow-icon: url("/images/icons/light-down-arrow.svg");
 }

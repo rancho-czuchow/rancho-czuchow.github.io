@@ -166,15 +166,12 @@ function imageViewing() {
 
     let hideButton = document.createElement("button");
     hideButton.classList.add("hide");
-    hideButton.innerText = "⨉";
 
     let leftImageNav = document.createElement("button");
     leftImageNav.classList.add("image-nav", "left");
-    leftImageNav.innerText = "<";
 
     let rightImageNav = document.createElement("button");
     rightImageNav.classList.add("image-nav", "right");
-    rightImageNav.innerText = ">";
 
     bottomActions.appendChild(leftImageNav);
     bottomActions.appendChild(hideButton);

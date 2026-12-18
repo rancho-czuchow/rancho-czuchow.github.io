@@ -17,4 +17,8 @@
     --gallery-icon: url("/images/icons/dark-gallery.svg");
     --contact-icon: url("/images/icons/dark-contact.svg");
     --selected-theme-icon: url("/images/icons/dark-theme.svg");
+    --close-icon: url("/images/icons/dark-close.svg");
+    --right-arrow-icon: url("/images/icons/dark-right-arrow.svg");
+    --left-arrow-icon: url("/images/icons/dark-left-arrow.svg");
+    --down-arrow-icon: url("/images/icons/dark-down-arrow.svg");
 }
